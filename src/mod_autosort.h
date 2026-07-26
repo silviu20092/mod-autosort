@@ -38,15 +38,17 @@ namespace ModAutosort
     bool IsOnCooldown(const Player* player);
     void RefreshCooldown(Player* player);
 
+    std::unordered_map<uint32, uint32> BuildPinnedPriorityMap();
+
     int32 GetClassSortWeight(uint32 itemClass);
     bool CompareItems(Item* a, Item* b);
     void MergeStacksInSlots(Player* player, std::vector<SlotPos> const& positions);
-    void SortPositions(Player* player, std::vector<SlotPos> const& orderedPositions);
+    void SortPositions(Player* player, std::vector<SlotPos> const& orderedPositions, std::unordered_map<uint32, uint32> const& pinnedPriority);
 
     SortScope BuildScope(Player* player, uint8 itemStart, uint8 itemEnd, uint8 bagStart, uint8 bagEnd);
     SortScope BuildBagScope(Player* player);
     SortScope BuildBankScope(Player* player);
-    void RunScope(Player* player, SortScope const& scope, bool merge, bool sort);
+    void RunScope(Player* player, SortScope const& scope, bool merge, bool sort, std::unordered_map<uint32, uint32> const& pinnedPriority);
 
     void DoSort(Player* player, bool doBags, bool doBank);
 }

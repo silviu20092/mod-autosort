@@ -44,3 +44,15 @@ AutoSort.OnLogin = 0
 #        Default:     5
 
 AutoSort.Cooldown = 5
+
+#
+#    AutoSort.PinnedItems
+#        Description: Comma-separated list of item entry IDs that should
+#                     always be sorted ahead of everything else, in the
+#                     order listed (first = highest priority). A pinned
+#                     item ends up in slot 1 of the backpack/normal-bag
+#                     pool as long as it actually lives in that pool.
+#                     Default pins the Hearthstone (entry 6948).
+#        Default:     "6948"
+
+AutoSort.PinnedItems = "6948"

@@ -3,6 +3,8 @@
  */
 
 #include "Config.h"
+#include "Tokenize.h"
+#include "StringConvert.h"
 #include "mod_autosort.h"
 
 namespace ModAutosort
@@ -74,6 +76,23 @@ namespace ModAutosort
     void RefreshCooldown(Player* player)
     {
         lastSortTime[player->GetGUID()] = time(nullptr);
+    }
+
+    std::unordered_map<uint32, uint32> BuildPinnedPriorityMap()
+    {
+        std::unordered_map<uint32, uint32> result;
+        std::string raw = sConfigMgr->GetOption<std::string>("AutoSort.PinnedItems", "6948");
+        std::vector<std::string_view> tokenized = Acore::Tokenize(raw, ',', false);
+
+        uint32 priority = 0;
+        for (const auto& token : tokenized)
+        {
+            uint32 entry = *Acore::StringTo<uint32>(token);
+            if (result.find(entry) == result.end())
+                result[entry] = priority++;
+        }
+
+        return result;
     }
 
     int32 GetClassSortWeight(uint32 itemClass)
@@ -183,12 +202,15 @@ namespace ModAutosort
                 {
                     it->SetCount(assign);
                     it->SetState(ITEM_CHANGED, player);
+
+                    if (player->IsInWorld())
+                        it->SendUpdateToPlayer(player);
                 }
             }
         }
     }
 
-    void SortPositions(Player* player, std::vector<SlotPos> const& orderedPositions)
+    void SortPositions(Player* player, std::vector<SlotPos> const& orderedPositions, std::unordered_map<uint32, uint32> const& pinnedPriority)
     {
         std::vector<Item*> items;
         items.reserve(orderedPositions.size());
@@ -208,7 +230,21 @@ namespace ModAutosort
         if (items.size() < 2)
             return;
 
-        std::sort(items.begin(), items.end(), CompareItems);
+        std::sort(items.begin(), items.end(), [&pinnedPriority](Item* a, Item* b)
+        {
+            auto pa = pinnedPriority.find(a->GetEntry());
+            auto pb = pinnedPriority.find(b->GetEntry());
+            bool aPinned = pa != pinnedPriority.end();
+            bool bPinned = pb != pinnedPriority.end();
+
+            if (aPinned != bPinned)
+                return aPinned;
+
+            if (aPinned && bPinned && pa->second != pb->second)
+                return pa->second < pb->second;
+
+            return CompareItems(a, b);
+        });
 
         for (size_t i = 0; i < items.size(); ++i)
         {
@@ -276,16 +312,16 @@ namespace ModAutosort
             BANK_SLOT_BAG_START, BANK_SLOT_BAG_END);
     }
 
-    void RunScope(Player* player, SortScope const& scope, bool merge, bool sort)
+    void RunScope(Player* player, SortScope const& scope, bool merge, bool sort, std::unordered_map<uint32, uint32> const& pinnedPriority)
     {
         if (merge)
             MergeStacksInSlots(player, scope.allPositions);
 
         if (sort)
         {
-            SortPositions(player, scope.mainPool);
+            SortPositions(player, scope.mainPool, pinnedPriority);
             for (std::vector<SlotPos> const& pool : scope.specialPools)
-                SortPositions(player, pool);
+                SortPositions(player, pool, pinnedPriority);
         }
     }
 
@@ -300,10 +336,12 @@ namespace ModAutosort
         if (!mergeStacks && !sortEnabled)
             return;
 
+        std::unordered_map<uint32, uint32> pinnedPriority = sortEnabled ? BuildPinnedPriorityMap() : std::unordered_map<uint32, uint32>();
+
         if (doBags)
-            RunScope(player, BuildBagScope(player), mergeStacks, sortEnabled);
+            RunScope(player, BuildBagScope(player), mergeStacks, sortEnabled, pinnedPriority);
 
         if (doBank)
-            RunScope(player, BuildBankScope(player), mergeStacks, sortEnabled);
+            RunScope(player, BuildBankScope(player), mergeStacks, sortEnabled, pinnedPriority);
     }
 }
