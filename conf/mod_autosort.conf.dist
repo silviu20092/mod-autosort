@@ -1,0 +1,46 @@
+#
+# Credits: silviu20092
+#
+
+[worldserver]
+
+########################################
+# mod-autosort configuration
+########################################
+#
+#    AutoSort.Enable
+#        Description: Master switch for the whole module.
+#        Default:     1 (enabled)
+
+AutoSort.Enable = 1
+
+#
+#    AutoSort.MergeStacks
+#        Description: Combine partial stacks of the same item into as few
+#                     stacks as possible before sorting.
+#        Default:     1 (enabled)
+
+AutoSort.MergeStacks = 1
+
+#
+#    AutoSort.SortBags
+#        Description: Physically reorder items inside bags/bank
+#                     (quality/type/name based sort, like the retail "sort bags" button)
+#        Default:     1 (enabled)
+
+AutoSort.SortBags = 1
+
+#
+#    AutoSort.OnLogin
+#        Description: Automatically sort a player's backpack + bags every time they log in.
+#        Default:     0 (disabled)
+
+AutoSort.OnLogin = 0
+
+#
+#    AutoSort.Cooldown
+#        Description: Minimum time (in seconds) a player must wait between
+#                      uses of the .sort command, to avoid abuse/spam.
+#        Default:     5
+
+AutoSort.Cooldown = 5
