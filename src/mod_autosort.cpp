@@ -60,6 +60,11 @@ namespace ModAutosort
         return sConfigMgr->GetOption<uint32>("AutoSort.Cooldown", 5);
     }
 
+    std::string GetPinnedItems()
+    {
+        return sConfigMgr->GetOption<std::string>("AutoSort.PinnedItems", "6948");
+    }
+
     bool IsOnCooldown(const Player* player)
     {
         uint32 cooldown = SortCooldown();
@@ -81,7 +86,7 @@ namespace ModAutosort
     std::unordered_map<uint32, uint32> BuildPinnedPriorityMap()
     {
         std::unordered_map<uint32, uint32> result;
-        std::string raw = sConfigMgr->GetOption<std::string>("AutoSort.PinnedItems", "6948");
+        std::string raw = GetPinnedItems();
         std::vector<std::string_view> tokenized = Acore::Tokenize(raw, ',', false);
 
         uint32 priority = 0;
@@ -142,6 +147,10 @@ namespace ModAutosort
         // alphabetical
         if (ta->Name1 != tb->Name1)
             return ta->Name1 < tb->Name1;
+
+        // sort by stack size, so the smaller stacks are always placed at the end
+        if (a->GetEntry() == b->GetEntry() && a->GetCount() != b->GetCount())
+            return a->GetCount() > b->GetCount();
 
         // default sort so exact items won't be touched (no flicker when sorting)
         return a->GetGUID().GetCounter() < b->GetGUID().GetCounter();

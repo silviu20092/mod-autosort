@@ -34,6 +34,7 @@ namespace ModAutosort
     bool SortEnabled();
     bool SortOnLogin();
     uint32 SortCooldown();
+    std::string GetPinnedItems();
 
     bool IsOnCooldown(const Player* player);
     void RefreshCooldown(Player* player);
