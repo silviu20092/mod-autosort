@@ -56,3 +56,51 @@ AutoSort.Cooldown = 5
 #        Default:     "6948"
 
 AutoSort.PinnedItems = "6948"
+
+#
+#    AutoSort.Periodic.Enable
+#        Description: Automatically sort a player's backpack/bags
+#                     every N seconds while they're online (see Interval).
+#        Default:     0 (disabled)
+
+AutoSort.Periodic.Enable = 0
+
+#
+#    AutoSort.Periodic.Interval
+#        Description: How often (in seconds) to run the periodic sort,
+#                     per player, while AutoSort.Periodic.Enable is 1.
+#        Default:     60
+
+AutoSort.Periodic.Interval = 60
+
+#
+#    AutoSort.Periodic.SkipIfLooting
+#        Description: Skip a periodic sort cycle (retrying next tick)
+#                     while the player currently has a loot window open,
+#                     to avoid reshuffling bags mid-loot.
+#        Default:     1 (enabled)
+
+AutoSort.Periodic.SkipIfLooting = 1
+
+#
+#    AutoSort.Periodic.SkipInCombat
+#        Description: Skip a periodic sort cycle (retrying next tick)
+#                     while the player is in combat.
+#        Default:     1 (enabled)
+
+AutoSort.Periodic.SkipInCombat = 1
+
+#
+#    AutoSort.Periodic.SortBank
+#        Description: Also include the bank/bank bags in periodic sorts.
+#        Default:     0 (disabled)
+
+AutoSort.Periodic.SortBank = 0
+
+#
+#    AutoSort.Periodic.Message
+#        Description: Broadcast a message when a sort is periodically
+#                     performed so player is aware of the action.
+#        Default:     "" (empty, no message)
+
+AutoSort.Periodic.Message = ""

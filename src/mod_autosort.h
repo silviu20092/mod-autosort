@@ -35,6 +35,12 @@ namespace ModAutosort
     bool SortOnLogin();
     uint32 SortCooldown();
     std::string GetPinnedItems();
+    bool IsPeriodicEnabled();
+    uint32 PeriodicInterval();
+    bool SkipPeriodicIfLooting();
+    bool SkipPeriodicIfInCombat();
+    bool SortBankOnPeriodic();
+    std::string PeriodicSortMessage();
 
     bool IsOnCooldown(const Player* player);
     void RefreshCooldown(Player* player);

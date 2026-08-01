@@ -65,6 +65,36 @@ namespace ModAutosort
         return sConfigMgr->GetOption<std::string>("AutoSort.PinnedItems", "6948");
     }
 
+    bool IsPeriodicEnabled()
+    {
+        return sConfigMgr->GetOption<bool>("AutoSort.Periodic.Enable", false);
+    }
+
+    uint32 PeriodicInterval()
+    {
+        return sConfigMgr->GetOption<uint32>("AutoSort.Periodic.Interval", 60);
+    }
+
+    bool SkipPeriodicIfLooting()
+    {
+        return sConfigMgr->GetOption<bool>("AutoSort.Periodic.SkipIfLooting", true);
+    }
+
+    bool SkipPeriodicIfInCombat()
+    {
+        return sConfigMgr->GetOption<bool>("AutoSort.Periodic.SkipInCombat", true);
+    }
+
+    bool SortBankOnPeriodic()
+    {
+        return sConfigMgr->GetOption<bool>("AutoSort.Periodic.SortBank", false);
+    }
+
+    std::string PeriodicSortMessage()
+    {
+        return sConfigMgr->GetOption<std::string>("AutoSort.Periodic.Message", "");
+    }
+
     bool IsOnCooldown(const Player* player)
     {
         uint32 cooldown = SortCooldown();
