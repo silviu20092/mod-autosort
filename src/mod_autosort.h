@@ -58,6 +58,8 @@ namespace ModAutosort
     void RunScope(Player* player, SortScope const& scope, bool merge, bool sort, std::unordered_map<uint32, uint32> const& pinnedPriority);
 
     void DoSort(Player* player, bool doBags, bool doBank);
+
+    bool ShouldSkipPeriodicSort(Player* player);
 }
 
 #endif // _MOD_AUTOSORT_H_

@@ -75,7 +75,7 @@ AutoSort.Periodic.Interval = 60
 
 #
 #    AutoSort.Periodic.SkipIfLooting
-#        Description: Skip a periodic sort cycle (retrying next tick)
+#        Description: Skip a periodic sort cycle
 #                     while the player currently has a loot window open,
 #                     to avoid reshuffling bags mid-loot.
 #        Default:     1 (enabled)
@@ -84,7 +84,7 @@ AutoSort.Periodic.SkipIfLooting = 1
 
 #
 #    AutoSort.Periodic.SkipInCombat
-#        Description: Skip a periodic sort cycle (retrying next tick)
+#        Description: Skip a periodic sort cycle
 #                     while the player is in combat.
 #        Default:     1 (enabled)
 

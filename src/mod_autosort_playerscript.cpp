@@ -9,6 +9,7 @@
 class mod_autosort_playerscript : public PlayerScript
 {
 private:
+    std::mutex periodicElapsedMutex;
     std::unordered_map<ObjectGuid, uint32> periodicElapsed;
 
     class SendAutosortEvent : public BasicEvent
@@ -60,16 +61,24 @@ public:
         if (!ModAutosort::IsPeriodicEnabled())
             return;
 
+        if (ModAutosort::ShouldSkipPeriodicSort(player))
+            return;
+
         uint32 intervalMs = ModAutosort::PeriodicInterval() * 1000;
         if (intervalMs == 0)
             return;
 
-        ObjectGuid guid = player->GetGUID();
-        uint32& elapsed = periodicElapsed[guid];
-        elapsed += diff;
+        {
+            std::lock_guard<std::mutex> lock(periodicElapsedMutex);
 
-        if (elapsed < intervalMs)
-            return;
+            uint32& elapsed = periodicElapsed[player->GetGUID()];
+            elapsed += diff;
+
+            if (elapsed < intervalMs)
+                return;
+
+            elapsed = 0;
+        }
 
         bool skipIfLooting = ModAutosort::SkipPeriodicIfLooting();
         if (skipIfLooting && !player->GetLootGUID().IsEmpty())
@@ -85,8 +94,6 @@ public:
         std::string message = ModAutosort::PeriodicSortMessage();
         if (!message.empty())
             ChatHandler(player->GetSession()).SendSysMessage(message);
-
-        elapsed = 0;
     }
 };
 

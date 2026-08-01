@@ -7,6 +7,10 @@
 #include "StringConvert.h"
 #include "mod_autosort.h"
 
+#ifdef MOD_PLAYERBOTS
+#include "Playerbots.h"
+#endif
+
 namespace ModAutosort
 {
     // this is the expected format for SwapItem
@@ -382,5 +386,16 @@ namespace ModAutosort
 
         if (doBank)
             RunScope(player, BuildBankScope(player), mergeStacks, sortEnabled, pinnedPriority);
+    }
+
+    // check if player is a playerbot, in which case we don't need to sort its bags
+    bool ShouldSkipPeriodicSort(Player* player)
+    {
+#ifndef MOD_PLAYERBOTS
+        return false;
+#else
+        PlayerbotAI* playerAI = GET_PLAYERBOT_AI(player);
+        return playerAI != nullptr && !playerAI->IsRealPlayer();
+#endif
     }
 }
