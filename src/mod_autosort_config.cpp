@@ -2,13 +2,14 @@
  * Credits: silviu20092
  */
 
+#include <cstring>
 #include "Config.h"
 #include "mod_autosort_config.h"
 
 ModAutosortConfig::ModAutosortConfig()
 {
-    memset(boolConfigs, 0, sizeof(boolConfigs));
-    memset(intConfigs, 0, sizeof(intConfigs));
+    std::memset(boolConfigs, 0, sizeof(boolConfigs));
+    std::memset(intConfigs, 0, sizeof(intConfigs));
 }
 
 void ModAutosortConfig::Initialize()
