@@ -22,8 +22,8 @@ private:
 
         bool Execute(uint64 /*e_time*/, uint32 /*p_time*/)
         {
-            if (ModAutosort::IsEnabled() && ModAutosort::SortOnLogin())
-                ModAutosort::DoSort(player, true, false);
+            if (sModAutosort->IsEnabled() && sModAutosort->SortOnLogin())
+                sModAutosort->DoSort(player, true, false);
 
             return true;
         }
@@ -55,16 +55,16 @@ public:
 
     void OnPlayerUpdate(Player* player, uint32 diff) override
     {
-        if (!ModAutosort::IsEnabled())
+        if (!sModAutosort->IsEnabled())
             return;
 
-        if (!ModAutosort::IsPeriodicEnabled())
+        if (!sModAutosort->IsPeriodicEnabled())
             return;
 
-        if (ModAutosort::ShouldSkipPeriodicSort(player))
+        if (sModAutosort->ShouldSkipPeriodicSort(player))
             return;
 
-        uint32 intervalMs = ModAutosort::PeriodicInterval() * 1000;
+        uint32 intervalMs = sModAutosort->PeriodicInterval() * 1000;
         if (intervalMs == 0)
             return;
 
@@ -80,18 +80,18 @@ public:
             elapsed = 0;
         }
 
-        bool skipIfLooting = ModAutosort::SkipPeriodicIfLooting();
+        bool skipIfLooting = sModAutosort->SkipPeriodicIfLooting();
         if (skipIfLooting && !player->GetLootGUID().IsEmpty())
             return;
 
-        bool skipInCombat = ModAutosort::SkipPeriodicIfInCombat();
+        bool skipInCombat = sModAutosort->SkipPeriodicIfInCombat();
         if (skipInCombat && player->IsInCombat())
             return;
 
-        bool sortBank = ModAutosort::SortBankOnPeriodic();
-        ModAutosort::DoSort(player, true, sortBank);
+        bool sortBank = sModAutosort->SortBankOnPeriodic();
+        sModAutosort->DoSort(player, true, sortBank);
 
-        std::string message = ModAutosort::PeriodicSortMessage();
+        std::string message = sModAutosort->PeriodicSortMessage();
         if (!message.empty())
             ChatHandler(player->GetSession()).SendSysMessage(message);
     }

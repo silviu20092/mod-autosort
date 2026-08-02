@@ -34,13 +34,13 @@ public:
 private:
     static bool CheckEnabledAndCooldown(ChatHandler* handler, Player* player)
     {
-        if (!ModAutosort::IsEnabled())
+        if (!sModAutosort->IsEnabled())
         {
             handler->SendSysMessage("Auto-sorting is not available.");
             return false;
         }
 
-        if (ModAutosort::IsOnCooldown(player))
+        if (sModAutosort->IsOnCooldown(player))
         {
             handler->SendSysMessage("You are sorting too frequently. Please wait a few more seconds and try again.");
             return false;
@@ -55,8 +55,8 @@ private:
         if (!CheckEnabledAndCooldown(handler, player))
             return true;
 
-        ModAutosort::DoSort(player, true, false);
-        ModAutosort::RefreshCooldown(player);
+        sModAutosort->DoSort(player, true, false);
+        sModAutosort->RefreshCooldown(player);
         handler->SendSysMessage("Your bags have been sorted successfully!");
 
         return true;
@@ -68,8 +68,8 @@ private:
         if (!CheckEnabledAndCooldown(handler, player))
             return true;
 
-        ModAutosort::DoSort(player, false, true);
-        ModAutosort::RefreshCooldown(player);
+        sModAutosort->DoSort(player, false, true);
+        sModAutosort->RefreshCooldown(player);
         handler->SendSysMessage("Your bank has been sorted successfully!");
 
         return true;
@@ -81,8 +81,8 @@ private:
         if (!CheckEnabledAndCooldown(handler, player))
             return true;
 
-        ModAutosort::DoSort(player, true, true);
-        ModAutosort::RefreshCooldown(player);
+        sModAutosort->DoSort(player, true, true);
+        sModAutosort->RefreshCooldown(player);
         handler->SendSysMessage("Your bags and bank have been sorted successfully!");
 
         return true;
