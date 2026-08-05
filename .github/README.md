@@ -21,6 +21,10 @@ This module will expose three commands that every player can use:
 2. **.sort bank** - sorts & merges player's bank + bags in bank.
 3. **.sort all** - sorts everything (bags + bank)
 
+## Addon
+
+For ease of use you can use **CleanupBags** addon: https://github.com/silviu20092/CleanupBags
+
 ## Configuration
 
 Use **mod_autosort.conf** to customize module's settings. All settings there should be self-explanatory.
