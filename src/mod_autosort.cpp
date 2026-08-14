@@ -411,6 +411,6 @@ bool ModAutosort::ShouldSkipPeriodicSort(Player* player) const
     return false;
 #else
     PlayerbotAI* playerAI = GET_PLAYERBOT_AI(player);
-    return playerAI != nullptr && !playerAI->IsRealPlayer();
+    return playerAI != nullptr && !IsSelfBot(player);
 #endif
 }
